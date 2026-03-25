@@ -1,0 +1,5 @@
+{
+  "name": "previo",
+  "description": "Real-time health monitoring and stroke detection system with caretaker alerting.",
+  "requestFramePermissions": ["geolocation"]
+}
