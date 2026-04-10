@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Previo</string>
+    <string name="title_activity_main">Previo</string>
+    <string name="package_name">com.rkharini.previo</string>
+    <string name="custom_url_scheme">com.rkharini.previo</string>
+</resources>

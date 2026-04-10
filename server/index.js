@@ -115,6 +115,26 @@ app.post('/api/alert', async (req, res) => {
   }
 });
 
+app.get('/api/proxy/esp', async (req, res) => {
+  const { ip } = req.query;
+  if (!ip) return res.status(400).json({ error: 'IP is required' });
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    const response = await fetch(`http://${ip}/data`, { signal: controller.signal });
+    clearTimeout(timeoutId);
+    
+    if (response.ok) {
+      const data = await response.json();
+      res.json(data);
+    } else {
+      res.status(response.status).json({ error: 'Device error' });
+    }
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to connect to ESP32' });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`VitalGuard Backend running on port ${PORT}`);
 });
